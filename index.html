@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>matter-manager: run Matter bridges on a home server</title>
+<meta name="description" content="matter-manager runs Matter bridges in Docker on a home server, pairs them with Apple Home, Google Home or Alexa and shows whether every device answers.">
+<meta property="og:title" content="matter-manager">
+<meta property="og:description" content="Runs Matter bridges in Docker on a home server, pairs them with home controllers and shows whether every device answers.">
+<meta property="og:image" content="https://crystal-matter.github.io/images/control-air.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M6 7h8M6 10h8M6 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="13" r="1.6" fill="#e3a33b"/>
+      </svg>
+      <span>matter-manager</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#why">Why use it</a>
+      <a href="#bridges">Bridges</a>
+      <a href="#install">Install</a>
+      <a href="#mcp">Connect your LLM</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/Crystal-Matter/matter-manager">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <h1>Run Matter bridges on your home server</h1>
+  <p class="lede">matter-manager installs bridges for devices that don't speak Matter, like Daikin air conditioners, Samsung TVs and Ring doorbells. It pairs them with Apple Home, Google Home or Alexa and shows whether every device answers.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="#install">Install it</a>
+    <a class="btn" href="https://github.com/Crystal-Matter/matter-manager">View on GitHub</a>
+  </div>
+  <a class="shot hero-shot" href="images/control-air.png">
+    <img src="images/control-air.png" width="2220" height="1144" fetchpriority="high"
+         alt="matter-manager showing a Daikin air conditioner bridge: seven bridges with green status lamps in the sidebar, and a thermostat with room temperature, set point, mode, fan and swing controls">
+  </a>
+</section>
+
+<section class="wrap matter" aria-labelledby="matter-title">
+  <h2 id="matter-title">What Matter is, and what a bridge does</h2>
+  <div class="matter-body">
+    <p><a href="https://csa-iot.org/all-solutions/matter/">Matter</a> is the smart home standard from the Connectivity Standards Alliance. A device that speaks it works with Apple Home, Google Home, Alexa and SmartThings at the same time, over your local network.</p>
+    <p>Plenty of devices don't speak it. A bridge is a small program that talks to those devices their own way and presents them to your home app as Matter devices. matter-manager is the place those bridges run. They are built on <a href="https://github.com/Crystal-Matter/matter">Crystal Matter</a>, an implementation of the Matter specification in Crystal.</p>
+    <p class="quiet">Read more in the <a href="https://handbook.buildwithmatter.com/">Matter handbook</a> or get the <a href="https://csa-iot.org/developer-resource/specifications-download-request/">specification</a> from the CSA.</p>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-title">
+  <h2 id="why-title">Why use it</h2>
+
+  <div class="feature">
+    <div class="feature-text">
+      <h3>Check a device without opening your home app</h3>
+      <p>The manager is an admin of every bridge on its own Matter fabric, so it reads each device's state and controls it through standard Matter clusters: on/off, level, thermostat, fan, media playback and remote control keys. Doorbells, motion and contact sensors and batteries are shown too.</p>
+    </div>
+    <a class="shot" href="images/control-tv.png">
+      <img src="images/control-tv.png" width="1819" height="985" loading="lazy"
+           alt="A Samsung TV bridge with playback buttons, a direction pad, volume and channel keys, and a grid of seven controls">
+    </a>
+  </div>
+
+  <div class="feature flip">
+    <div class="feature-text">
+      <h3>Bridges update themselves at 3 am</h3>
+      <p>Every bridge is checked for a newer image and new commits every 6 hours. Update one from its card, or set a cron schedule and they update one at a time. The image each update replaces is removed, so old images don't fill the disk. The manager can update itself the same way.</p>
+    </div>
+    <a class="shot" href="images/automatic-updates.png">
+      <img src="images/automatic-updates.png" width="2211" height="1135" loading="lazy"
+           alt="The Updates page listing the manager and seven bridges with their image digests, next to an automatic update schedule of every day at 3 am">
+    </a>
+  </div>
+
+  <div class="feature">
+    <div class="feature-text">
+      <h3>Move to a new server without pairing anything again</h3>
+      <p>A backup is one file with people, settings and every bridge with its configuration and pairings. Bridges keep running while it's made. Restore it on another server and your home controllers find the bridges at the new address by themselves.</p>
+    </div>
+    <a class="shot" href="images/automatic-backups.png">
+      <img src="images/automatic-backups.png" width="1812" height="1003" loading="lazy"
+           alt="The Backups page with one 745 KB backup offering download and restore, next to an automatic backup schedule of every day at 2 am keeping 5 backups">
+    </a>
+  </div>
+
+  <dl class="facts">
+    <div>
+      <dt>Nothing is compiled on the server</dt>
+      <dd>Bridges install from git repositories and only pre-built images are pulled, for amd64 and arm64. A Raspberry Pi 4 or 5 is plenty.</dd>
+    </div>
+    <div>
+      <dt>It pairs itself, then hands you a QR code</dt>
+      <dd>The manager pairs with each new bridge using the code the bridge prints, then opens a 15 minute pairing window for your home app. With Matter's multi-admin feature, both control the bridge as separate admins.</dd>
+    </div>
+    <div>
+      <dt>Settings are a form</dt>
+      <dd>Each bridge's form is generated from its JSON Schema, or edit the YAML. Secrets are hidden from people who can only view.</dd>
+    </div>
+    <div>
+      <dt>Status and live logs</dt>
+      <dd>For each bridge you see its container state, which controllers it's paired with and how many of its devices respond. Logs stream live from Docker.</dd>
+    </div>
+    <div>
+      <dt>Sign in with the server's accounts</dt>
+      <dd>The first person to sign in becomes the admin and everyone after can only view until an admin changes their role. Google, GitHub and Microsoft sign in are optional.</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="wrap" id="bridges" aria-labelledby="bridges-title">
+  <div class="section-head">
+    <h2 id="bridges-title">Bridges you can install today</h2>
+    <p>Choose <strong>Add a bridge</strong> and enter the repository. Any git repository with a <a href="https://github.com/Crystal-Matter/matter-manager/blob/main/docs/manifest.md"><code>matter-bridge.yml</code></a> manifest works.</p>
+  </div>
+  <ul class="bridges">
+    <li><a href="https://github.com/Crystal-Matter/daikin_ac-matter"><span class="lamp"></span><span class="b-name">Daikin air conditioners</span><span class="b-repo">Crystal-Matter/daikin_ac-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/samsung_tv_matter"><span class="lamp"></span><span class="b-name">Samsung Frame TVs</span><span class="b-repo">Crystal-Matter/samsung_tv_matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/ring_doorbell_matter"><span class="lamp"></span><span class="b-name">Ring doorbells</span><span class="b-repo">Crystal-Matter/ring_doorbell_matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/tuya-matter"><span class="lamp"></span><span class="b-name">Tuya smart plugs</span><span class="b-repo">Crystal-Matter/tuya-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/homeconnect-oven-matter"><span class="lamp"></span><span class="b-name">Home Connect ovens</span><span class="b-repo">Crystal-Matter/homeconnect-oven-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/econet-matter"><span class="lamp"></span><span class="b-name">Rheem EcoNet water heaters</span><span class="b-repo">Crystal-Matter/econet-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/elica-rangehood-matter"><span class="lamp"></span><span class="b-name">Elica rangehoods</span><span class="b-repo">Crystal-Matter/elica-rangehood-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/matter-virtual-switch"><span class="lamp"></span><span class="b-name">Virtual switches</span><span class="b-repo">Crystal-Matter/matter-virtual-switch</span></a></li>
+  </ul>
+</section>
+
+<section class="wrap" id="install" aria-labelledby="install-title">
+  <div class="section-head">
+    <h2 id="install-title">Install on Debian, Ubuntu or Raspberry Pi OS</h2>
+    <p>One script installs Docker if it's missing, starts the manager and prints its address.</p>
+  </div>
+
+  <div class="install">
+    <aside class="needs" aria-labelledby="needs-title">
+      <h3 id="needs-title">What you need</h3>
+      <ul>
+        <li><strong>A 64-bit server</strong> running Debian 12 or newer, Ubuntu 22.04 or newer, or 64-bit Raspberry Pi OS</li>
+        <li><strong>The same network as your home controllers</strong>, with IPv6 turned on. Most home routers do both by default</li>
+        <li><strong>A home hub for Apple Home</strong>: a HomePod or Apple TV</li>
+        <li><strong>An account on the server</strong> to sign in to the manager with</li>
+      </ul>
+    </aside>
+
+    <ol class="steps">
+      <li>
+        <h3>Check the network</h3>
+        <p>The server needs an IPv6 link-local address, starting <code>fe80::</code>, on its network interface.</p>
+        <div class="code"><pre><code>ip -6 addr show scope link</code></pre><button class="copy" type="button">Copy</button></div>
+        <p>If the server runs a firewall, open the web UI, multicast DNS and the Matter ports. With ufw:</p>
+        <div class="code"><pre><code>sudo ufw allow 8540/tcp
+sudo ufw allow 5353/udp
+sudo ufw allow 5540:5560/udp</code></pre><button class="copy" type="button">Copy</button></div>
+      </li>
+      <li>
+        <h3>Run the install script</h3>
+        <p>Run it as your own user, not root. <code>sudo</code> asks for your password when the script needs it.</p>
+        <div class="code"><pre><code>curl -fsSLO https://raw.githubusercontent.com/Crystal-Matter/matter-manager/main/scripts/install.sh
+sh install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+      </li>
+      <li>
+        <h3>Sign in and add a bridge</h3>
+        <p>Open <code>http://&lt;server&gt;:8540</code> and sign in with your username and password on the server. Choose <strong>Add a bridge</strong>, enter a repository like <code>Crystal-Matter/daikin_ac-matter</code>, fill in its settings and start it. Then open <strong>Pairing</strong> and scan the QR code in your home app.</p>
+      </li>
+    </ol>
+  </div>
+  <p class="after">Installing by hand, sign in providers, HTTPS and every setting are in the <a href="https://github.com/Crystal-Matter/matter-manager#readme">README</a>.</p>
+</section>
+
+<section class="wrap" id="mcp" aria-labelledby="mcp-title">
+  <div class="section-head">
+    <h2 id="mcp-title">Connect your LLM to install bridges, or build new ones</h2>
+    <p>The manager has an MCP server at <code>/mcp</code>. An agent like Claude Code can install, configure and test a bridge through it, and the server's own instructions teach it how a bridge is built.</p>
+  </div>
+
+  <a class="shot" href="images/ai-first.png">
+    <img src="images/ai-first.png" width="1819" height="640" loading="lazy"
+         alt="The Tokens and MCP page: a list of tokens with a create button, and the claude mcp add command for connecting Claude Code">
+  </a>
+
+  <div class="install mcp-body">
+    <ol class="steps">
+      <li>
+        <h3>Create a token</h3>
+        <p>Open <strong>Tokens and MCP</strong> in the sidebar and create one. A token has your role, so an admin's token can make changes and a viewer's can only look.</p>
+      </li>
+      <li>
+        <h3>Add the server to your client</h3>
+        <p>For Claude Code, run this where you develop bridges, not on the server:</p>
+        <div class="code"><pre><code>claude mcp add --transport http matter-manager http://&lt;server&gt;:8540/mcp --header "Authorization: Bearer &lt;token&gt;"</code></pre><button class="copy" type="button">Copy</button></div>
+        <p>Other MCP clients connect to <code>http://&lt;server&gt;:8540/mcp</code> over streamable HTTP, sending the token as a bearer token.</p>
+      </li>
+      <li>
+        <h3>Ask for a bridge</h3>
+        <p>To install one that exists:</p>
+        <blockquote>Install Crystal-Matter/daikin_ac-matter on matter-manager, configure it for the air conditioner at 192.168.1.40 and check that it responds</blockquote>
+        <p>To build one that doesn't:</p>
+        <blockquote>Read the bridge development guide from matter-manager, then build a bridge for my garage door opener, publish its image, install it and test it</blockquote>
+      </li>
+    </ol>
+
+    <aside class="needs" aria-labelledby="agent-title">
+      <h3 id="agent-title">What the agent can do</h3>
+      <ul>
+        <li>Install a bridge from a repository, validate and save its settings, start it</li>
+        <li>Read status and logs to see whether it's healthy</li>
+        <li>List devices, control one and confirm the state afterwards</li>
+        <li>Read any Matter attribute, for device types the controls don't cover</li>
+        <li>Back up before changing a working setup</li>
+        <li>Open a pairing window and give you the QR code</li>
+      </ul>
+      <p class="quiet">The server never builds anything. The agent develops and tests on your machine, publishes an image for amd64 and arm64, then installs it here. See the <a href="https://github.com/Crystal-Matter/matter-manager/blob/main/docs/bridge-development.md">bridge development guide</a>.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <span class="brand">
+    <svg class="mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M6 7h8M6 10h8M6 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="14" cy="13" r="1.6" fill="#e3a33b"/>
+    </svg>
+    <span>matter-manager</span>
+  </span>
+  <nav aria-label="Links">
+    <a href="https://github.com/Crystal-Matter/matter-manager">Source</a>
+    <a href="https://github.com/Crystal-Matter/matter-manager/issues">Issues</a>
+    <a href="https://github.com/Crystal-Matter">Crystal Matter</a>
+    <a href="https://csa-iot.org/all-solutions/matter/">Matter</a>
+  </nav>
+</footer>
+
+<script>
+document.querySelectorAll(".copy").forEach(function (button) {
+  button.addEventListener("click", function () {
+    var text = button.parentElement.querySelector("code").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = "Copy"; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>
