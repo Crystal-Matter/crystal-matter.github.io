@@ -30,8 +30,8 @@
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#why">Why use it</a>
-      <a href="#bridges">Bridges</a>
       <a href="#install">Install</a>
+      <a href="#bridges">Bridges</a>
       <a href="#mcp">Connect your LLM</a>
     </nav>
     <a class="btn btn-small" href="https://github.com/Crystal-Matter/matter-manager">GitHub</a>
@@ -68,7 +68,7 @@
   <div class="feature">
     <div class="feature-text">
       <h3>Check a device without opening your home app</h3>
-      <p>The manager is an admin of every bridge on its own Matter fabric, so it reads each device's state and controls it through standard Matter clusters: on/off, level, thermostat, fan, media playback and remote control keys. Doorbells, motion and contact sensors and batteries are shown too.</p>
+      <p>The manager is an admin of every bridge on its own Matter fabric, so it reads each device's state and controls it through standard Matter clusters: on/off, level, thermostat, fan, media playback and remote control keys. Confirm a bridge works before pairing it with your smart home, and control the devices from AI chat bots.</p>
     </div>
     <a class="shot" href="images/control-tv.png">
       <img src="images/control-tv.png" width="1819" height="985" loading="lazy"
@@ -78,7 +78,7 @@
 
   <div class="feature flip">
     <div class="feature-text">
-      <h3>Bridges update themselves at 3 am</h3>
+      <h3>Configure automatic updates</h3>
       <p>Every bridge is checked for a newer image and new commits every 6 hours. Update one from its card, or set a cron schedule and they update one at a time. The image each update replaces is removed, so old images don't fill the disk. The manager can update itself the same way.</p>
     </div>
     <a class="shot" href="images/automatic-updates.png">
@@ -101,7 +101,7 @@
   <dl class="facts">
     <div>
       <dt>Nothing is compiled on the server</dt>
-      <dd>Bridges install from git repositories and only pre-built images are pulled, for amd64 and arm64. A Raspberry Pi 4 or 5 is plenty.</dd>
+      <dd>Bridges install from git repositories and only pre-built images are pulled, for amd64 and arm64. A Raspberry Pi Zero 2 is plenty.</dd>
     </div>
     <div>
       <dt>It pairs itself, then hands you a QR code</dt>
@@ -120,23 +120,6 @@
       <dd>The first person to sign in becomes the admin and everyone after can only view until an admin changes their role. Google, GitHub and Microsoft sign in are optional.</dd>
     </div>
   </dl>
-</section>
-
-<section class="wrap" id="bridges" aria-labelledby="bridges-title">
-  <div class="section-head">
-    <h2 id="bridges-title">Bridges you can install today</h2>
-    <p>Choose <strong>Add a bridge</strong> and enter the repository. Any git repository with a <a href="https://github.com/Crystal-Matter/matter-manager/blob/main/docs/manifest.md"><code>matter-bridge.yml</code></a> manifest works.</p>
-  </div>
-  <ul class="bridges">
-    <li><a href="https://github.com/Crystal-Matter/daikin_ac-matter"><span class="lamp"></span><span class="b-name">Daikin air conditioners</span><span class="b-repo">Crystal-Matter/daikin_ac-matter</span></a></li>
-    <li><a href="https://github.com/Crystal-Matter/samsung_tv_matter"><span class="lamp"></span><span class="b-name">Samsung Frame TVs</span><span class="b-repo">Crystal-Matter/samsung_tv_matter</span></a></li>
-    <li><a href="https://github.com/Crystal-Matter/ring_doorbell_matter"><span class="lamp"></span><span class="b-name">Ring doorbells</span><span class="b-repo">Crystal-Matter/ring_doorbell_matter</span></a></li>
-    <li><a href="https://github.com/Crystal-Matter/tuya-matter"><span class="lamp"></span><span class="b-name">Tuya smart plugs</span><span class="b-repo">Crystal-Matter/tuya-matter</span></a></li>
-    <li><a href="https://github.com/Crystal-Matter/homeconnect-oven-matter"><span class="lamp"></span><span class="b-name">Home Connect ovens</span><span class="b-repo">Crystal-Matter/homeconnect-oven-matter</span></a></li>
-    <li><a href="https://github.com/Crystal-Matter/econet-matter"><span class="lamp"></span><span class="b-name">Rheem EcoNet water heaters</span><span class="b-repo">Crystal-Matter/econet-matter</span></a></li>
-    <li><a href="https://github.com/Crystal-Matter/elica-rangehood-matter"><span class="lamp"></span><span class="b-name">Elica rangehoods</span><span class="b-repo">Crystal-Matter/elica-rangehood-matter</span></a></li>
-    <li><a href="https://github.com/Crystal-Matter/matter-virtual-switch"><span class="lamp"></span><span class="b-name">Virtual switches</span><span class="b-repo">Crystal-Matter/matter-virtual-switch</span></a></li>
-  </ul>
 </section>
 
 <section class="wrap" id="install" aria-labelledby="install-title">
@@ -181,6 +164,23 @@ sh install.sh</code></pre><button class="copy" type="button">Copy</button></div>
   <p class="after">Installing by hand, sign in providers, HTTPS and every setting are in the <a href="https://github.com/Crystal-Matter/matter-manager#readme">README</a>.</p>
 </section>
 
+<section class="wrap" id="bridges" aria-labelledby="bridges-title">
+  <div class="section-head">
+    <h2 id="bridges-title">Bridges you can install today</h2>
+    <p>Choose <strong>Add a bridge</strong> and enter the repository. Any git repository with a <a href="https://github.com/Crystal-Matter/matter-manager/blob/main/docs/manifest.md"><code>matter-bridge.yml</code></a> manifest works.</p>
+  </div>
+  <ul class="bridges">
+    <li><a href="https://github.com/Crystal-Matter/daikin_ac-matter"><span class="lamp"></span><span class="b-name">Daikin air conditioners</span><span class="b-repo">Crystal-Matter/daikin_ac-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/samsung_tv_matter"><span class="lamp"></span><span class="b-name">Samsung Frame TVs</span><span class="b-repo">Crystal-Matter/samsung_tv_matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/ring_doorbell_matter"><span class="lamp"></span><span class="b-name">Ring doorbells</span><span class="b-repo">Crystal-Matter/ring_doorbell_matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/tuya-matter"><span class="lamp"></span><span class="b-name">Tuya smart plugs</span><span class="b-repo">Crystal-Matter/tuya-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/homeconnect-oven-matter"><span class="lamp"></span><span class="b-name">Home Connect ovens</span><span class="b-repo">Crystal-Matter/homeconnect-oven-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/econet-matter"><span class="lamp"></span><span class="b-name">Rheem EcoNet water heaters</span><span class="b-repo">Crystal-Matter/econet-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/elica-rangehood-matter"><span class="lamp"></span><span class="b-name">Elica rangehoods</span><span class="b-repo">Crystal-Matter/elica-rangehood-matter</span></a></li>
+    <li><a href="https://github.com/Crystal-Matter/matter-virtual-switch"><span class="lamp"></span><span class="b-name">Virtual switches</span><span class="b-repo">Crystal-Matter/matter-virtual-switch</span></a></li>
+  </ul>
+</section>
+
 <section class="wrap" id="mcp" aria-labelledby="mcp-title">
   <div class="section-head">
     <h2 id="mcp-title">Connect your LLM to install bridges, or build new ones</h2>
@@ -208,8 +208,9 @@ sh install.sh</code></pre><button class="copy" type="button">Copy</button></div>
         <h3>Ask for a bridge</h3>
         <p>To install one that exists:</p>
         <blockquote>Install Crystal-Matter/daikin_ac-matter on matter-manager, configure it for the air conditioner at 192.168.1.40 and check that it responds</blockquote>
-        <p>To build one that doesn't:</p>
-        <blockquote>Read the bridge development guide from matter-manager, then build a bridge for my garage door opener, publish its image, install it and test it</blockquote>
+        <p>To build one that doesn't, give the device's model and its IP address:</p>
+        <blockquote>Read the bridge development guide from matter-manager, then build a bridge for my Mitsubishi MSZ-AP25VG air conditioner at 192.168.1.52, publish its image, install it and test it</blockquote>
+        <p>The bridge finds the device by that address, so it has to stay the same. Assign the device a static address on your router before you start. If you haven't done that before, ask the LLM to walk you through it.</p>
       </li>
     </ol>
 
